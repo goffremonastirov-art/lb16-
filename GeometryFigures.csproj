@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using GeometryFigures;
+
+namespace GeometryFigures
+{
+    public partial class Form1 : Form
+    {
+        Figure figure;
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            comboBoxFigure.Items.Add("Коло");
+            comboBoxFigure.Items.Add("Квадрат");
+            comboBoxFigure.Items.Add("Прямокутник");
+
+            comboBoxFigure.SelectedIndex = 0;
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+
+            if (figure != null)
+                figure.Draw(e.Graphics);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            float x = float.Parse(textBoxX.Text);
+            float y = float.Parse(textBoxY.Text);
+            float size = float.Parse(textBoxSize.Text);
+
+            string type = comboBoxFigure.SelectedItem.ToString();
+
+            if (type == "Коло")
+                figure = new Circle(x, y, size);
+
+            else if (type == "Квадрат")
+                figure = new Square(x, y, size);
+
+            else if (type == "Прямокутник")
+                figure = new Rectangle(x, y, size, size / 2);
+
+            Invalidate();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            float dx = float.Parse(textBoxX.Text);
+            float dy = float.Parse(textBoxY.Text);
+
+            figure.Move(dx, dy);
+
+            if (figure != null)
+            {
+                figure.Move(dx, dy);
+                Invalidate();
+            }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            float size = float.Parse(textBoxSize.Text);
+
+            if (figure is Circle c)
+                c.Resize(size);
+
+            if (figure is Square s)
+                s.Resize(size);
+
+            if (figure is Rectangle r)
+                r.Resize(size);
+
+            Invalidate();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            float angle = float.Parse(textBoxAngle.Text);
+
+            figure.Rotate(angle);
+
+            if (figure != null)
+            {
+                figure.Rotate(angle);
+                Invalidate();
+            }
+        }
+    }
+}
